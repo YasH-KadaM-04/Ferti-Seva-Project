@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Organic Fertilizer - Ferti Seva</title>
+  <link rel="stylesheet" href="CSS/02style.css">
+</head>
+<body>
+
+  <section class="buy-section">
+    <h1>Buy Organic Fertilizer</h1>
+    <p>Choose from trusted farmers around you 🌾</p>
+
+    <div class="fertilizer-list">
+      <div class="fertilizer-card" data-location="Pune">
+        <h3>Vermicompost</h3>
+        <p><strong>Price:</strong> ₹10/kg</p>
+        <p><strong>Location:</strong> Pune, Maharashtra</p>
+        <button class="contact-btn">Contact Seller</button>
+      </div>
+
+      <div class="fertilizer-card" data-location="Nagpur">
+        <h3>Cow Dung Manure</h3>
+        <p><strong>Price:</strong> ₹5/kg</p>
+        <p><strong>Location:</strong> Nagpur, Maharashtra</p>
+        <button class="contact-btn">Contact Seller</button>
+      </div>
+
+      <div class="fertilizer-card" data-location="Nashik">
+        <h3>Organic Compost</h3>
+        <p><strong>Price:</strong> ₹8/kg</p>
+        <p><strong>Location:</strong> Nashik, Maharashtra</p>
+        <button class="contact-btn">Contact Seller</button>
+      </div>
+
+      <div class="fertilizer-card" data-location="Latur">
+        <h3>Compost from Kitchen Waste</h3>
+        <p><strong>Price:</strong> ₹7/kg</p>
+        <p><strong>Location:</strong> Latur, Maharashtra</p>
+        <button class="contact-btn">Contact Seller</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seller Modal -->
+  <div id="sellerModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Seller Contact Info</h2>
+      <p id="sellerInfo"></p>
+    </div>
+  </div>
+
+  <script>
+    const contactBtns = document.querySelectorAll(".contact-btn");
+    const modal = document.getElementById("sellerModal");
+    const sellerInfo = document.getElementById("sellerInfo");
+    const closeBtn = document.querySelector(".close");
+
+    contactBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".fertilizer-card");
+        const type = card.querySelector("h3").innerText;
+        const location = card.dataset.location;
+        sellerInfo.innerHTML = `
+          <strong>Fertilizer:</strong> ${type}<br>
+          <strong>Location:</strong> ${location}<br>
+          <strong>Contact:</strong> +91 9876543210
+        `;
+        modal.style.display = "flex";
+      });
+    });
+
+    closeBtn.onclick = () => modal.style.display = "none";
+    window.onclick = e => { if (e.target == modal) modal.style.display = "none"; };
+  </script>
+
+</body>
+</html>

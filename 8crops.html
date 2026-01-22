@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crops Information - Ferti-Seva</title>
+<link rel="stylesheet" href="CSS/03style.css">
+<style>
+  body { background: #f9f9f9; }
+  .container { max-width: 1000px; margin: 100px auto; padding: 20px; text-align: center; }
+  .crop-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+  .crop { background: white; padding: 10px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); cursor: pointer; transition: 0.3s; }
+  .crop:hover { background: #e0fff5; transform: translateY(-3px); }
+  #details { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; }
+  #details-content { background: white; padding: 20px; border-radius: 12px; max-width: 600px; text-align: left; }
+  #close { float: right; cursor: pointer; color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <h1 id="leaf"><i class="fa-solid fa-leaf"></i> Ferti-Seva</h1> 
+  <ul>
+    <li><a href="3homepage.html">Home</a></li>
+    <li><a href="govschemes.html">Schemes</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h2>Major Crops of India 🌾</h2>
+  <p>Click on a crop to see detailed information.</p>
+  <div class="crop-list" id="cropList"></div>
+</div>
+
+<!-- Crop Info Modal -->
+<div id="details">
+  <div id="details-content">
+    <span id="close">&times;</span>
+    <div id="cropDetails"></div>
+  </div>
+</div>
+
+<script>
+const crops = {
+  "Wheat": "Sowing: Oct-Nov | Harvesting: Mar-Apr | Fertilizer: NPK 120:60:40 | Irrigation: 4–5 times.",
+  "Rice": "Sowing: June–July | Harvesting: Oct–Nov | Needs standing water | NPK: 100:50:50.",
+  "Cotton": "Sowing: May–June | Harvest: Oct–Jan | Warm climate, needs black soil.",
+  "Maize": "Sowing: June | Harvest: Sep–Oct | Rainfed crop with moderate irrigation.",
+  "Sugarcane": "Sowing: Feb–Mar | Harvest: 12–18 months | Heavy feeder of N & K fertilizers.",
+  "Groundnut": "Sowing: June | Harvest: Oct | Sandy soil and warm climate.",
+  "Soybean": "Sowing: June | Harvest: Oct | Avoid waterlogging.",
+  "Paddy": "Same as Rice.",
+  "Barley": "Sowing: Oct–Nov | Harvest: Mar | Grows in dry, cool areas.",
+  "Mustard": "Sowing: Oct | Harvest: Feb | Requires less water.",
+  "Chickpea": "Sowing: Oct | Harvest: Mar | Best in loamy soil.",
+  "Turmeric": "Sowing: May | Harvest: Jan | Needs shade and moisture.",
+  "Potato": "Sowing: Oct | Harvest: Feb | Cool climate crop.",
+  "Tomato": "Sowing: June or Nov | Harvest: 90 days | Requires irrigation.",
+  "Onion": "Sowing: Oct | Harvest: Mar | Needs light loamy soil.",
+  "Banana": "Planting: Mar–Aug | Harvest: 11 months | Tropical climate.",
+  "Mango": "Flowering: Jan–Feb | Harvest: May–July | Needs dry summer.",
+  "Apple": "Planting: Dec–Jan | Harvest: Sep–Oct | Requires cool climate.",
+  "Pomegranate": "All season crop | Irrigate every 10 days.",
+  "Grapes": "Planting: Jan | Harvest: Mar–Apr | Dry climate preferred.",
+  "Cabbage": "Sowing: Sep–Oct | Harvest: Dec–Jan | Cool season crop."
+};
+
+// Fill list
+const cropList = document.getElementById("cropList");
+Object.keys(crops).forEach(crop => {
+  const div = document.createElement("div");
+  div.className = "crop";
+  div.innerText = crop;
+  div.onclick = () => showDetails(crop);
+  cropList.appendChild(div);
+});
+
+// Modal
+const details = document.getElementById("details");
+const close = document.getElementById("close");
+function showDetails(crop) {
+  document.getElementById("cropDetails").innerHTML = `<h3>${crop}</h3><p>${crops[crop]}</p>`;
+  details.style.display = "flex";
+}
+close.onclick = () => details.style.display = "none";
+</script>
+
+</body>
+</html>

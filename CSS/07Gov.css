@@ -1,0 +1,48 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: #f8faf7;
+  color: #222;
+}
+
+.schemes-section {
+  padding: 40px 10%;
+  text-align: center;
+}
+
+.schemes-section h1 {
+  color: #0c7044;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.schemes-section p {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 40px;
+}
+
+.schemes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.scheme-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  text-align: left;
+}
+
+.scheme-card:hover {
+  transform: scale(1.03);
+}
+
+.scheme-card h2 {
+  color: #087f5b;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
